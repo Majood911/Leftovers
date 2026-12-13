@@ -92,7 +92,6 @@ import com.leftovers.app.ui.components.glassBorder
 import com.leftovers.app.ui.components.pressable
 import com.leftovers.app.ui.icons.Lucide
 import com.leftovers.app.ui.screens.AccountsScreen
-import com.leftovers.app.ui.screens.AssistantScreen
 import com.leftovers.app.ui.screens.BudgetPlanScreen
 import com.leftovers.app.ui.screens.BudgetsScreen
 import com.leftovers.app.ui.screens.CategoriesScreen
@@ -395,13 +394,14 @@ fun LeftoversNavHost(
                             onOpenAccounts = { nav.navigate(Routes.ACCOUNTS) },
                             onOpenDetection = { nav.navigate(Routes.settingsPage(com.leftovers.app.ui.screens.SettingsIndex.DETECTION)) },
                             onTransfer = { nav.navigate(Routes.add(transfer = it ?: 0L)) },
-                            onOpenAssistant = { nav.navigate(Routes.assistant()) },
+                            onOpenAssistant = { },
                             onOpenDebts = { nav.navigate(Routes.DEBTS) },
                             onOpenShopping = { nav.navigate(Routes.SHOPPING) },
                             onOpenSubscription = { r -> nav.navigate(Routes.subscriptions(r.type == TxType.INCOME, r.id)) },
                         )
                     }
-                    screen(Routes.ASSISTANT, listOf(navArgument("ask") { type = NavType.StringType; defaultValue = "" })) { entry ->
+/*
+                    screen(Routes.ASSISTANT,listOf(navArgument("ask") { type = NavType.StringType; defaultValue = "" })) { entry ->
                         AssistantScreen(onBack = back, ask = entry.arguments?.getString("ask").orEmpty(), onOpen = { target ->
                             // A tab opens as if tapped in the tab bar, leaving the chat behind, so the app is just the app
                             // again (the chat is kept by the activity and is there on coming back). Other pages open over
@@ -438,6 +438,7 @@ fun LeftoversNavHost(
                             }
                         })
                     }
+*/
                     screen(Routes.ACTIVITY) {
                         HistoryScreen(
                             onOpenTransaction = { nav.navigate(Routes.edit(it)) },
@@ -455,7 +456,7 @@ fun LeftoversNavHost(
                             onOpenYear = { nav.navigate(Routes.recap(it.toString())) },
                             onOpenTransaction = { nav.navigate(Routes.edit(it)) },
                             onEditTransfer = { nav.navigate(Routes.editTransfer(it)) },
-                            onAskAi = { nav.navigate(Routes.assistant(it)) },
+                            onAskAi = { },
                         )
                     }
                     screen(Routes.PLAN) {
@@ -578,7 +579,7 @@ fun LeftoversNavHost(
                         com.leftovers.app.ui.screens.HelpScreen(
                             onBack = back,
                             focus = entry.arguments?.getString("focus").orEmpty(),
-                            onAsk = { nav.navigate(Routes.assistant()) },
+                            onAsk = { },
                         ) { place ->
                             when (place) {
                                 // A tab opens as if tapped in the tab bar, leaving Settings and the guide behind, so
@@ -599,7 +600,7 @@ fun LeftoversNavHost(
                                 com.leftovers.app.util.HelpGuide.Place.CATEGORIES -> nav.navigate(Routes.CATEGORIES)
                                 com.leftovers.app.util.HelpGuide.Place.SETTINGS -> back()
                                 com.leftovers.app.util.HelpGuide.Place.DELETED -> nav.navigate(Routes.DELETED)
-                                com.leftovers.app.util.HelpGuide.Place.ASSISTANT -> nav.navigate(Routes.assistant())
+                                com.leftovers.app.util.HelpGuide.Place.ASSISTANT -> {}
                                 com.leftovers.app.util.HelpGuide.Place.NOTICES -> nav.navigate(Routes.NOTICES)
                                 com.leftovers.app.util.HelpGuide.Place.SHOPPING -> nav.navigate(Routes.SHOPPING)
                             }
@@ -695,7 +696,7 @@ fun LeftoversNavHost(
                         shown,
                         onDone = ::seen,
                         onMore = { seen(); nav.navigate(Routes.help(shown.key)) },
-                        onAsk = { seen(); nav.navigate(Routes.assistant("How do I use the ${shown.title} page?")) },
+                        onAsk = { seen() },
                     )
                 }
 
