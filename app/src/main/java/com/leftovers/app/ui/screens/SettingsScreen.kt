@@ -1513,8 +1513,6 @@ fun SettingsScreen(
                 }
             }
         }
-
-        if (showAssistant) AssistantSetupSheet(onDismiss = { showAssistant = false })
         if (showEmail) EmailSetupSheet(onDismiss = { showEmail = false })
         if (showKeywords) DetectionSheet(s.detectionKeywords, viewModel::setDetectionKeywords, onDismiss = { showKeywords = false })
 
