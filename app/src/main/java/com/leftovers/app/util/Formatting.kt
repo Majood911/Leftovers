@@ -22,7 +22,7 @@ class Money(currencyCode: String, val exact: Boolean = false) {
 
     // Indian Rupee reads best with lakh/crore grouping (1,00,000).
     private val locale: Locale =
-        if (currency.currencyCode == "INR") Locale.forLanguageTag("en-IN") else Locale.getDefault()
+        if (currency.currencyCode == "INR") Locale.forLanguageTag("en-IN") else Locale.US
 
     private val formatter = NumberFormat.getCurrencyInstance(locale).also { it.currency = currency }
 
@@ -41,7 +41,8 @@ class Money(currencyCode: String, val exact: Boolean = false) {
         formatter.minimumFractionDigits = if (exact) cents else if (minor % 100 == 0L) 0 else 2
         formatter.maximumFractionDigits = 2
         val text = formatter.format(BigDecimal.valueOf(minor, 2))
-        if (wordSymbol) text.replace(Regex("^(-?)" + Regex.escape(symbol) + "(?=\\d)"), "$1$symbol ") else text
+                val spaced = if (wordSymbol) text.replace(Regex("^(-?)" + Regex.escape(symbol) + "(?=\\d)"), "$1$symbol ") else text
+        "\u2066" + spaced + "\u2069"
     }
 
     /** Rounded to whole units, for headline numbers like a daily allowance. Halves round away from zero, so -12.50 and 12.50 both show 13. */
