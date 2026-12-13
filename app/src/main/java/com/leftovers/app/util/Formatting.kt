@@ -62,8 +62,9 @@ class Money(currencyCode: String, val exact: Boolean = false) {
         }
     }
 
-    fun signed(minor: Long, type: TxType): String =
-        (if (type == TxType.INCOME) "+" else "−") + format(abs(minor))
+        fun signed(minor: Long, type: TxType): String =
+        "\u2066" + (if (type == TxType.INCOME) "+" else "−") + format(abs(minor)) + "\u2069"
+        
 
     private val grouping = NumberFormat.getIntegerInstance(locale)
 
