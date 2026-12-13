@@ -7,8 +7,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.leftovers.app.LeftoversApp
 import com.leftovers.app.ui.screens.AccountsViewModel
-import com.leftovers.app.ui.screens.AssistantSetupViewModel
-import com.leftovers.app.ui.screens.AssistantViewModel
 import com.leftovers.app.ui.screens.BudgetPlanViewModel
 import com.leftovers.app.ui.screens.BudgetsViewModel
 import com.leftovers.app.ui.screens.CategoriesViewModel
