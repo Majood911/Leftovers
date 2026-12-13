@@ -55,8 +55,6 @@ object AppViewModelProvider {
             val c = container()
             SettingsViewModel(c.repository, c.settings, c.backup, c.assistant, c.planning, c.accounts) { c.resetEverything() }
         }
-        initializer { AssistantViewModel(container(), container().assistant) }
-        initializer { AssistantSetupViewModel(container().assistant) }
         initializer { EmailSetupViewModel(app()) }
     }
 }
